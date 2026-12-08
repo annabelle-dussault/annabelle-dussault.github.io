@@ -11,14 +11,14 @@ PAGES = [
     ("accueil", "index.html", "index.html"),
     ("apropos", "a-propos.html", "about.html"),
     ("cv", "cv.html", "cv.html"),
-    ("engagements", "engagements.html", "involvement.html"),
+    ("projets", "projets.html", "projects.html"),
     ("recos", "recommandations.html", "recommendations.html"),
 ]
 
 TEXTES = {
     "fr": {
-        "menu": {"accueil": "Accueil", "apropos": "À propos", "cv": "CV",
-                 "engagements": "Engagements", "recos": "Recommandations"},
+        "menu": {"accueil": "Accueil", "apropos": "À propos", "cv": "CV", "projets": "Mes projets",
+                 "engagements": "Engagements", "recos": "Hors campus"},
         "description": "Annabelle Dussault, étudiante à la maîtrise en science politique à l'Université Laval.",
         "pied": "Étudiante à la maîtrise en science politique, Université Laval",
         "droits": "Tous droits réservés.",
@@ -28,8 +28,8 @@ TEXTES = {
         "evitement": "Aller au contenu",
     },
     "en": {
-        "menu": {"accueil": "Home", "apropos": "About", "cv": "CV",
-                 "engagements": "Involvement", "recos": "Recommendations"},
+        "menu": {"accueil": "Home", "apropos": "About", "cv": "CV", "projets": "My projects",
+                 "engagements": "Involvement", "recos": "Off campus"},
         "description": "Annabelle Dussault, master's student in political science at Université Laval.",
         "pied": "Master's student in political science, Université Laval",
         "droits": "All rights reserved.",
@@ -62,7 +62,7 @@ def construire(page_id, langue):
     titre_page = corps.split("\n", 1)[0].replace("<!-- titre:", "").replace("-->", "").strip()
     corps = corps.split("\n", 1)[1].replace("{p}", p)
     titre = "Annabelle Dussault" if page_id == "accueil" else f"{titre_page} | Annabelle Dussault"
-    autre, autre_court, autre_long = t["autre_langue"]
+    autre, _, autre_long = t["autre_langue"]
 
     actif = ' class="active" aria-current="page"'
     menu = "\n".join(
@@ -112,10 +112,11 @@ def construire(page_id, langue):
 				</ul>
 			</nav>
 			<div class="outils">
-				<button type="button" class="bouton-saison" aria-pressed="true"><svg class="cadran" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="quart quart-hiver" d="M12 12L12.00 4.00A8 8 0 0 1 20.00 12.00Z"/><path class="quart quart-printemps" d="M12 12L20.00 12.00A8 8 0 0 1 12.00 20.00Z"/><path class="quart quart-ete" d="M12 12L12.00 20.00A8 8 0 0 1 4.00 12.00Z"/><path class="quart quart-automne" d="M12 12L4.00 12.00A8 8 0 0 1 12.00 4.00Z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="0.8" opacity=".45"/><line class="aiguille" x1="12" y1="12" x2="12" y2="5.8" stroke-width="1.6" stroke-linecap="round"/><circle class="pivot" cx="12" cy="12" r="1.6"/></svg></button>
-				<button type="button" class="bouton-theme" data-nuit="{t["theme"][0]}" data-jour="{t["theme"][1]}" title="{t["theme"][0]}" aria-label="{t["theme"][0]}"><svg class="icone-lune" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><mask id="masque-lune"><rect width="24" height="24" fill="#fff"/><circle cx="16" cy="9" r="7" fill="#000"/></mask><circle class="disque" cx="12" cy="12" r="8" mask="url(#masque-lune)"/></svg><svg class="icone-soleil" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-width="1.6" stroke-linecap="round"><line x1="18.50" y1="12.00" x2="21.20" y2="12.00"/><line x1="16.60" y1="16.60" x2="18.51" y2="18.51"/><line x1="12.00" y1="18.50" x2="12.00" y2="21.20"/><line x1="7.40" y1="16.60" x2="5.49" y2="18.51"/><line x1="5.50" y1="12.00" x2="2.80" y2="12.00"/><line x1="7.40" y1="7.40" x2="5.49" y2="5.49"/><line x1="12.00" y1="5.50" x2="12.00" y2="2.80"/><line x1="16.60" y1="7.40" x2="18.51" y2="5.49"/></g></svg></button>
-				<a href="https://www.linkedin.com/in/annabelle-dussault-625a05303/" target="_blank" rel="noopener" class="icon brands fa-linkedin-in" title="LinkedIn"><span class="label">LinkedIn</span></a>
-				<a href="{lien(page_id, langue, autre)}" class="langue" hreflang="{autre}" title="{autre_long}"><span class="langue-actuelle">{langue.upper()}</span> / {autre_court}</a>
+				<button type="button" class="bouton-saison" aria-pressed="true"><svg class="ico cadran" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle class="anneau" cx="12" cy="12" r="10.2"/><path class="quart quart-hiver" d="M12 12L12.00 4.40A7.6 7.6 0 0 1 19.60 12.00Z"/><path class="quart quart-printemps" d="M12 12L19.60 12.00A7.6 7.6 0 0 1 12.00 19.60Z"/><path class="quart quart-ete" d="M12 12L12.00 19.60A7.6 7.6 0 0 1 4.40 12.00Z"/><path class="quart quart-automne" d="M12 12L4.40 12.00A7.6 7.6 0 0 1 12.00 4.40Z"/><line class="aiguille" x1="12" y1="12" x2="12" y2="5.6"/><circle class="pivot" cx="12" cy="12" r="1.5"/></svg></button>
+				<button type="button" class="bouton-theme" data-nuit="{t["theme"][0]}" data-jour="{t["theme"][1]}" title="{t["theme"][0]}" aria-label="{t["theme"][0]}"><svg class="ico icone-lune" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle class="anneau" cx="12" cy="12" r="10.2"/><mask id="masque-lune"><rect width="24" height="24" fill="#fff"/><circle cx="14.6" cy="9.8" r="4.6" fill="#000"/></mask><circle class="plein" cx="12" cy="12" r="5.6" mask="url(#masque-lune)"/></svg><svg class="ico icone-soleil" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle class="anneau" cx="12" cy="12" r="10.2"/><circle class="plein" cx="12" cy="12" r="2.6"/><g class="trait"><line x1="16.40" y1="12.00" x2="18.40" y2="12.00"/><line x1="15.11" y1="15.11" x2="16.53" y2="16.53"/><line x1="12.00" y1="16.40" x2="12.00" y2="18.40"/><line x1="8.89" y1="15.11" x2="7.47" y2="16.53"/><line x1="7.60" y1="12.00" x2="5.60" y2="12.00"/><line x1="8.89" y1="8.89" x2="7.47" y2="7.47"/><line x1="12.00" y1="7.60" x2="12.00" y2="5.60"/><line x1="15.11" y1="8.89" x2="16.53" y2="7.47"/></g></svg></button>
+				<a href="https://www.linkedin.com/in/annabelle-dussault-625a05303/" target="_blank" rel="noopener" class="lien-icone" title="LinkedIn" aria-label="LinkedIn"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle class="anneau" cx="12" cy="12" r="10.2"/><circle class="plein" cx="8.7" cy="8.1" r="1.15"/><g class="trait"><line x1="8.7" y1="10.7" x2="8.7" y2="16.2"/><path d="M11.9 16.2V10.7M11.9 13.3a2.5 2.5 0 0 1 5 0v2.9"/></g></svg></a>
+				<a href="https://github.com/annabelle-dussault" target="_blank" rel="noopener" class="lien-icone" title="GitHub" aria-label="GitHub"><svg class="ico " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle class="anneau" cx="12" cy="12" r="10.2"/><g class="trait"><circle cx="9" cy="7.4" r="1.6"/><circle cx="9" cy="16.6" r="1.6"/><circle cx="15.2" cy="9.4" r="1.6"/><line x1="9" y1="9" x2="9" y2="15"/><path d="M15.2 11v0.6a3 3 0 0 1-3 3H9.4"/></g></svg></a>
+				<a href="{lien(page_id, langue, autre)}" class="langue" hreflang="{autre}" title="{autre_long}"><span class="{'on' if langue == 'fr' else ''}">FR</span><span class="{'on' if langue == 'en' else ''}">EN</span></a>
 				<button type="button" class="bouton-menu" aria-controls="menu" aria-expanded="false"><span class="icon solid fa-bars"></span> {t["menu_bouton"]}</button>
 			</div>
 		</div>
@@ -137,6 +138,7 @@ def construire(page_id, langue):
 			<ul>
 				<li><a href="mailto:anna5.dussault@gmail.com">anna5.dussault@gmail.com</a></li>
 				<li><a href="https://www.linkedin.com/in/annabelle-dussault-625a05303/" target="_blank" rel="noopener">LinkedIn</a></li>
+				<li><a href="https://github.com/annabelle-dussault" target="_blank" rel="noopener">GitHub</a></li>
 			</ul>
 			<p class="droits">&copy; 2026 Annabelle Dussault. {t["droits"]}</p>
 		</div>
@@ -145,6 +147,8 @@ def construire(page_id, langue):
 	<script src="{p}assets/js/theme.js"></script>
 	<script src="{p}assets/js/menu.js"></script>
 	<script src="{p}assets/js/saisons.js"></script>
+	<script src="{p}assets/js/galerie.js"></script>
+	<script src="{p}assets/js/carrousel.js"></script>
 </body>
 </html>
 """
