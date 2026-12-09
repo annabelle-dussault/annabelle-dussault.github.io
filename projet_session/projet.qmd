@@ -1,0 +1,252 @@
+---
+title: "Le Québec nataliste à l'épreuve des données"
+subtitle: "Les outils numériques au service de la recherche"
+author: "Annabelle Dussault"
+date: 2026-12-11
+date-format: "D MMMM YYYY"
+lang: fr
+language:
+  title-block-author-single: "Autrice"
+title-block-banner: "#1f4e8c"
+title-block-banner-color: "#ffffff"
+format:
+  html:
+    toc: false
+    toc-location: left
+    toc-title: "Sur cette page"
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Voir le code"
+    code-tools: false
+    embed-resources: true
+    theme: cosmo
+    fontsize: 1.05em
+    linestretch: 1.65
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+        :root { --marine:#1f4e8c; --clair:#4a90c2; --fond:#f2f6fa; --encre:#1d2733; --gris:#6b7785; }
+        body { font-family:"Inter",system-ui,sans-serif; color:var(--encre); }
+        h1, h2, h3, .title, .subtitle { font-family:"Fraunces",Georgia,serif; }
+        a { color:var(--marine); text-underline-offset:3px; }
+        a:hover { color:var(--clair); }
+
+        /* Bandeau de titre */
+        .quarto-title-banner { padding:3.2rem 0 2.6rem 0; background:linear-gradient(135deg,#1f4e8c 0%,#2b6aa8 60%,#4a90c2 100%) !important; }
+        .quarto-title-banner .title { font-size:2.7rem; font-weight:700; letter-spacing:-.5px; }
+        .quarto-title-banner .subtitle { font-weight:500; opacity:.9; font-size:1.25rem; }
+        .quarto-title .quarto-categories .quarto-category { background:rgba(255,255,255,.15); border:none; color:#fff; border-radius:20px; padding:3px 12px; font-size:.75rem; letter-spacing:.5px; }
+
+        /* Titres d'étapes numérotés */
+        section[data-num] > h2 { font-size:2rem; font-weight:700; color:var(--marine); border:none; margin-top:3.5rem; padding-top:0; }
+        section[data-num] > h2::before { content:attr(data-num); display:block; font-family:"Inter",sans-serif; font-size:.8rem; font-weight:600; letter-spacing:3px; color:var(--clair); margin-bottom:.3rem; }
+        h3 { color:var(--marine); font-size:1.25rem; margin-top:2rem; }
+
+        /* Frise du cycle */
+        .cycle { display:grid; grid-template-columns:repeat(4,1fr); position:relative; margin:2.5rem 0 3rem 0; }
+        .cycle::before { content:""; position:absolute; top:24px; left:25px; right:calc(25% - 25px); height:2px; background:linear-gradient(90deg,var(--marine),var(--clair)); z-index:0; }
+        .cycle a { text-align:left; text-decoration:none; color:var(--encre); position:relative; z-index:1; }
+        .cycle .rond { width:50px; height:50px; margin:0 0 .6rem 0; border-radius:50%; background:#fff; border:2px solid var(--marine); color:var(--marine); display:flex; align-items:center; justify-content:center; font-family:"Fraunces",serif; font-weight:700; font-size:1.2rem; transition:all .2s; }border:2px solid var(--marine); color:var(--marine); display:flex; align-items:center; justify-content:center; font-family:"Fraunces",serif; font-weight:700; font-size:1.2rem; transition:all .2s; }
+        .cycle .nom { font-size:.88rem; font-weight:600; line-height:1.3; display:block; }
+        .cycle a:hover .rond { background:var(--marine); color:#fff; transform:translateY(-3px); }
+
+        /* Question de recherche */
+        .question { font-family:"Fraunces",serif; font-size:1.6rem; line-height:1.4; color:var(--marine); padding:1.2rem 0 1.2rem 1.5rem; border-left:4px solid var(--clair); margin:1.5rem 0; }
+
+        /* Hypothèse */
+        .hypothese { background:var(--fond); border-radius:12px; padding:1.1rem 1.4rem; margin:1.5rem 0; }
+        .hypothese::before { content:"HYPOTHÈSE"; display:block; font-size:.72rem; font-weight:600; letter-spacing:2px; color:var(--clair); margin-bottom:.3rem; }
+        .hypothese p { margin:0; font-weight:500; }
+
+        /* Fiche outil */
+        .fiche { border:1px solid #dbe5ef; border-radius:14px; overflow:hidden; margin:1.8rem 0; box-shadow:0 2px 10px rgba(31,78,140,.06); }
+        .fiche .entete { background:var(--marine); color:#fff; padding:.75rem 1.3rem; font-weight:600; }
+        .fiche .entete::before { content:"FICHE OUTIL"; font-size:.68rem; letter-spacing:2px; opacity:.75; margin-right:.8rem; }
+        .fiche .corps { padding:1rem 1.3rem .4rem 1.3rem; }
+        .fiche .corps h4 { font-family:"Inter",sans-serif; font-size:.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--clair); margin:0 0 .3rem 0; }
+
+        /* Tableau des critères */
+        .criteres table { border-collapse:separate; border-spacing:0; width:100%; border:1px solid #dbe5ef; border-radius:12px; overflow:hidden; }
+        .criteres thead th { background:var(--fond); color:var(--marine); font-weight:600; border:none !important; padding:.7rem; }
+        .criteres td { padding:.6rem .7rem; border-top:1px solid #e8eef5; }
+        .criteres td:not(:first-child) { text-align:center; color:var(--clair); letter-spacing:2px; }
+        .legende { font-size:.85rem; color:var(--gris); }
+
+        /* Onglets */
+        .panel-tabset .nav-tabs .nav-link.active { color:var(--marine); border-bottom:2px solid var(--marine); }
+
+        /* Table des matières */
+        #TOC .nav-link.active { color:var(--marine) !important; font-weight:600; border-left-color:var(--marine) !important; }
+
+        /* Pied de page */
+        .pied { margin-top:4rem; padding-top:1.5rem; border-top:1px solid #e1e8f0; font-size:.88rem; color:var(--gris); }
+
+        @media (max-width:700px){ .cycle{flex-wrap:wrap; row-gap:1.2rem} .cycle a{flex:1 1 45%} .cycle::before{display:none} .quarto-title-banner .title{font-size:2rem} }
+        </style>
+---
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
+
+```{=html}
+<nav class="cycle">
+  <a href="#question"><span class="rond">1</span><span class="nom">Question<br>et hypothèse</span></a>
+  <a href="#collecte"><span class="rond">2</span><span class="nom">Collecte<br>de données</span></a>
+  <a href="#analyse"><span class="rond">3</span><span class="nom">Analyse et<br>visualisation</span></a>
+  <a href="#discussion"><span class="rond">4</span><span class="nom">Discussion<br>des outils</span></a>
+</nav>
+```
+
+Courte présentation du projet en deux ou trois phrases : le sujet, pourquoi il m'intéresse, et ce que cette page montre. Chaque étape du cycle de recherche est accompagnée d'une fiche qui présente l'outil numérique utilisé.
+
+## Question de recherche et hypothèse {#question num="ÉTAPE 01"}
+
+::: {.question}
+De 1980 à 2025, les politiques natalistes du Québec sont-elles associées à une hausse de la fécondité ?
+:::
+
+### Ce que dit la littérature
+
+Résumé de quelques études qui éclairent la question (Auteur, année). Ce qu'elles trouvent, ce qui reste à éclaircir, et comment on en tire une hypothèse.
+
+::: {.hypothese}
+Ton hypothèse ici : plus X est élevé, plus Y...
+:::
+
+::: {.fiche}
+::: {.entete}
+Google Scholar et Zotero
+:::
+::: {.corps}
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+#### Pourquoi
+
+Ce que les outils m'ont permis de faire : trouver des articles, organiser les sources, gérer les citations.
+:::
+::: {.g-col-12 .g-col-md-6}
+#### Comment
+
+Les étapes concrètes : mots-clés utilisés, collection créée, exportation de la bibliographie.
+:::
+:::
+:::
+:::
+
+## Collecte de données {#collecte num="ÉTAPE 02"}
+
+Description des données : source, nombre d'observations, variables principales, période couverte.
+
+::: {.fiche}
+::: {.entete}
+Nom de l'outil de collecte
+:::
+::: {.corps}
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+#### Pourquoi
+
+Pourquoi cet outil convient à l'hypothèse.
+:::
+::: {.g-col-12 .g-col-md-6}
+#### Comment
+
+Comment les données ont été obtenues, étape par étape. Les données brutes sont dans le dossier `data/`.
+:::
+:::
+:::
+:::
+
+```{r}
+#| label: donnees
+#| eval: false
+# Retire la ligne « eval: false » quand tes données seront dans projet_session/data/
+library(tidyverse)
+donnees <- read_csv("data/mes_donnees.csv")
+glimpse(donnees)
+```
+
+## Analyse et visualisation {#analyse num="ÉTAPE 03"}
+
+::: {.fiche}
+::: {.entete}
+R (tidyverse et ggplot2)
+:::
+::: {.corps}
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+#### Pourquoi
+
+Pourquoi cet outil plutôt qu'un autre.
+:::
+::: {.g-col-12 .g-col-md-6}
+#### Comment
+
+Les étapes de l'analyse : préparation des variables, tests, graphiques. Le code complet est dans le dossier `code/`.
+:::
+:::
+:::
+:::
+
+### Résultats
+
+::: {.panel-tabset}
+#### Graphique
+
+```{r}
+#| label: graphique
+#| eval: false
+# Exemple aux couleurs du site (retire « eval: false » plus tard)
+ggplot(donnees, aes(x = variable_x, y = variable_y)) +
+  geom_point(colour = "#4a90c2", alpha = 0.7, size = 2.5) +
+  geom_smooth(method = "lm", colour = "#1f4e8c") +
+  labs(title = "Titre du graphique", x = "Variable X", y = "Variable Y",
+       caption = "Source : nom de la source") +
+  theme_minimal(base_size = 14) +
+  theme(plot.title = element_text(face = "bold", colour = "#1f4e8c"))
+```
+
+#### Tableau
+
+Un tableau de résultats (par exemple avec `knitr::kable()`).
+
+#### Interprétation
+
+Est-ce que l'hypothèse est appuyée ? Quelles sont les limites ?
+:::
+
+## Discussion des outils {#discussion num="ÉTAPE 04"}
+
+Réflexion sur les choix d'outils : quelles valeurs, quelle philosophie de recherche ou quels besoins les ont guidés.
+
+### Les outils au regard des critères de sélection
+
+::: {.criteres}
+| Critère | Zotero | Outil de collecte | R |
+|:--------|:------:|:-----------------:|:-:|
+| Accessibilité | ●●●○ | ●●○○ | ●●●○ |
+| Communauté d'utilisateurs | ●●●○ | ●●○○ | ●●●● |
+| Popularité dans le domaine | ●●●○ | ●●○○ | ●●●○ |
+| Compatibilité avec d'autres outils | ●●●● | ●●○○ | ●●●● |
+| Transparence et réplicabilité | ●●○○ | ●●○○ | ●●●● |
+| Adaptabilité et flexibilité | ●●○○ | ●●○○ | ●●●● |
+:::
+
+::: {.legende}
+Évaluation personnelle, de ● (faible) à ●●●● (excellent). Les notes ci-dessus sont des exemples à remplacer.
+:::
+
+Commentaire sur le tableau : forces, limites, et ce que je ferais autrement.
+
+## Références {.unnumbered}
+
+Liste des sources citées.
+
+::: {.pied}
+Projet réalisé dans le cours POL-6078 : Outils numériques en sciences sociales, Université Laval. Le code, les données et les images se trouvent dans le dossier `projet_session` du [répertoire GitHub](https://github.com/annabelle-dussault/annabelle-dussault.github.io).
+:::
