@@ -9,7 +9,7 @@ qc_on <- filter(isf, province %in% c("Quebec", "Ontario"))
 # Graphique de contexte : l'indice de fécondité de 1926 à 2025 pour Qc et On
 ggplot(qc_on, aes(x = annee, y = isf, color = province)) +
     annotate("rect", xmin = 1988, xmax = 1997, ymin = -Inf, ymax = Inf, alpha = 0.15, fill = "mediumpurple") +
-    annotate("rect", xmin = 2005, xmax = 2025, ymin = -Inf, ymax = Inf, alpha = 0.15, fill = "darkseagreen") +
+    annotate("rect", xmin = 2006, xmax = 2025, ymin = -Inf, ymax = Inf, alpha = 0.15, fill = "darkseagreen") +
   geom_line() +
     annotate("text", x = 1992.5, y = 4.2, label = "Prime\nau bébé",
            size = 3) +                                                # <- étiquette de la prime
