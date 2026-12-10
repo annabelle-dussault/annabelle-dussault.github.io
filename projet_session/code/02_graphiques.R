@@ -114,3 +114,20 @@ ggplot(ecart, aes(x = annee, y = ecart, fill = ecart > 0)) +
 # On sauvegarde le graphique 3
 ggsave("projet_session/images/graphique3_ecart.png", width = 10, height = 6)
 
+# On fait un tableau des moyennes : écart moyen Québec moins Ontario, par période
+moyennes <- ecart %>%
+  ## Si l'année est entre ça et ça, l'année s'appelle X...
+  mutate(periode = case_when(
+    annee >= 1980 & annee <= 1987 ~ "1980-1987 : avant la prime",
+    annee >= 1988 & annee <= 1997 ~ "1988-1997 : prime au bébé",
+    annee >= 2000 & annee <= 2005 ~ "2000-2005 : avant le RQAP",
+    annee >= 2006 & annee <= 2015 ~ "2006-2015 : RQAP, court terme",
+    annee >= 2016 & annee <= 2025 ~ "2016-2025 : RQAP, long terme")) %>%
+  filter(!is.na(periode)) %>%
+  group_by(periode) %>%
+  summarise(ecart_moyen = round(mean(ecart), 2))
+
+moyennes
+
+# On sauvegarde le tableau des moyennes
+write_csv(moyennes, "projet_session/data/moyennes_periodes.csv")
