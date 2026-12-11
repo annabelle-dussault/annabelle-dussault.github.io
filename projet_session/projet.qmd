@@ -113,7 +113,7 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE)
   <a href="#question"><span class="rond">1</span><span class="nom">Question<br>et hypothèses</span></a>
   <a href="#collecte"><span class="rond">2</span><span class="nom">Collecte<br>de données</span></a>
   <a href="#analyse"><span class="rond">3</span><span class="nom">Analyse et<br>visualisation</span></a>
-  <a href="#discussion"><span class="rond">4</span><span class="nom">Discussion<br>des outils</span></a>
+  <a href="#discussion"><span class="rond">4</span><span class="nom">Discussion<br>sur les outils</span></a>
 </nav>
 ```
 
