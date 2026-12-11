@@ -282,7 +282,7 @@ Trois graphiques : l'évolution de la fécondité depuis 1926, la comparaison av
 ### Résultats
 
 ::: {.panel-tabset}
-#### Graphique
+#### Graphiques
 
 ![](images/graphique1_contexte.png)
 
