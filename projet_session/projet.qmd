@@ -5,6 +5,10 @@ author: "Annabelle Dussault"
 date: 2026-12-11
 date-format: "D MMMM YYYY"
 lang: fr
+bibliography: references.bib
+csl: apa.csl
+nocite: |
+  @*
 language:
   title-block-author-single: "Autrice"
 title-block-banner: "#1f4e8c"
@@ -19,6 +23,7 @@ format:
     code-summary: "Voir le code"
     code-tools: false
     embed-resources: true
+    anchor-sections: false
     theme: cosmo
     fontsize: 1.05em
     linestretch: 1.65
@@ -42,6 +47,7 @@ format:
         section[data-num] > h2 { font-size:2rem; font-weight:700; color:var(--marine); border:none; margin-top:3.5rem; padding-top:0; }
         section[data-num] > h2::before { content:attr(data-num); display:block; font-family:"Inter",sans-serif; font-size:.8rem; font-weight:600; letter-spacing:3px; color:var(--clair); margin-bottom:.3rem; }
         h3 { color:var(--marine); font-size:1.25rem; margin-top:2rem; }
+        main h2 { color:var(--marine); font-weight:700; }
 
         /* Frise du cycle */
         .cycle { display:grid; grid-template-columns:repeat(4,1fr); position:relative; margin:2.5rem 0 3rem 0; }
@@ -54,15 +60,15 @@ format:
         /* Question de recherche */
         .question { font-family:"Fraunces",serif; font-size:1.6rem; line-height:1.4; color:var(--marine); padding:1.2rem 0 1.2rem 1.5rem; border-left:4px solid var(--clair); margin:1.5rem 0; }
 
-        /* Hypothèse */
+        /* Hypothèses */
         .hypothese { background:var(--fond); border-radius:12px; padding:1.1rem 1.4rem; margin:1.5rem 0; }
-        .hypothese::before { content:"HYPOTHÈSE"; display:block; font-size:.72rem; font-weight:600; letter-spacing:2px; color:var(--clair); margin-bottom:.3rem; }
+        .hypothese::before { content:"HYPOTHÈSES"; display:block; font-size:.72rem; font-weight:600; letter-spacing:2px; color:var(--clair); margin-bottom:.3rem; }
         .hypothese p { margin:0; font-weight:500; }
 
         /* Fiche outil */
         .fiche { border:1px solid #dbe5ef; border-radius:14px; overflow:hidden; margin:1.8rem 0; box-shadow:0 2px 10px rgba(31,78,140,.06); }
         .fiche .entete { background:var(--marine); color:#fff; padding:.75rem 1.3rem; font-weight:600; }
-        .fiche .entete::before { content:"FICHE OUTIL"; font-size:.68rem; letter-spacing:2px; opacity:.75; margin-right:.8rem; }
+        .fiche .entete::before { content:"FICHE OUTILS"; font-size:.68rem; letter-spacing:2px; opacity:.75; margin-right:.8rem; }
         .fiche .corps { padding:1rem 1.3rem .4rem 1.3rem; }
         .fiche .corps h4, .fiche .corps h5 { font-family:"Inter",sans-serif; font-size:.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--clair); margin:0 0 .3rem 0; }
 
@@ -70,7 +76,8 @@ format:
         .criteres table { border-collapse:separate; border-spacing:0; width:100%; border:1px solid #dbe5ef; border-radius:12px; overflow:hidden; }
         .criteres thead th { background:var(--fond); color:var(--marine); font-weight:600; border:none !important; padding:.7rem; }
         .criteres td { padding:.6rem .7rem; border-top:1px solid #e8eef5; }
-        .criteres td:not(:first-child) { text-align:center; color:var(--clair); letter-spacing:2px; }
+        .criteres td { vertical-align: top; font-size: .92rem; line-height: 1.45; }
+        .criteres td:first-child { font-weight: 600; color: var(--marine); }
         .legende { font-size:.85rem; color:var(--gris); }
 
         /* Onglets */
@@ -88,6 +95,9 @@ format:
         .hypothese p { margin-bottom: 0.8rem; }
         .hypothese p:last-child { margin-bottom: 0; }
         .icone { height: 1.1em; width: auto; vertical-align: -0.2em; margin-right: 0.35em; }
+                main p code { hyphens: none; white-space: nowrap; }
+                .fiche p { text-align: left; hyphens: manual; }
+                caption { color: #000; text-align: center; caption-side: top; font-size: 1.05rem; }
                 @media (max-width:700px){ .cycle{ grid-template-columns:repeat(2,1fr); row-gap:1.2rem; } .cycle::before{ display:none; } .quarto-title-banner .title{ font-size:2rem; } }
         </style>
 ---
@@ -100,16 +110,16 @@ knitr::opts_chunk$set(message = FALSE, warning = FALSE)
 
 ```{=html}
 <nav class="cycle">
-  <a href="#question"><span class="rond">1</span><span class="nom">Question<br>et hypothèse</span></a>
+  <a href="#question"><span class="rond">1</span><span class="nom">Question<br>et hypothèses</span></a>
   <a href="#collecte"><span class="rond">2</span><span class="nom">Collecte<br>de données</span></a>
   <a href="#analyse"><span class="rond">3</span><span class="nom">Analyse et<br>visualisation</span></a>
   <a href="#discussion"><span class="rond">4</span><span class="nom">Discussion<br>des outils</span></a>
 </nav>
 ```
 
-En politique québécoise, la récente élection du Parti québécois et sa proposition sur la natalité ont fait beaucoup réagir. En effet, le parti a proposé de bonifier l'Allocation famille de 350 $ par année pour un troisième et un quatrième enfant, jusqu'à leurs 18 ans, en plus de proposer diverses mesures pour bonifier le Régime québécois d'assurance parentale (RQAP) . Cette proposition a suscité des débats, et le Parti québécois a dû se défendre de vouloir confiner les femmes aux foyers (La Presse, 2026). Au-delà de cet aspect, le Québec a été un relatif précurseur dans l'instauration de politiques natalistes ou d'aide aux familles, notamment avec une prime au bébé de 1988 à 1997 et, depuis 2006, le RQAP, plus généreux que le régime fédéral. Il s'avère donc pertinent d'examiner si ces politiques ont réellement permis d'améliorer le taux de fécondité par femme, et si elles constituent des exemples de politiques publiques efficaces. La question de recherche est donc la suivante : De 1980 à 2025, les politiques natalistes du Québec sont-elles associées à une hausse de la fécondité ?
+En politique québécoise, la récente élection du Parti québécois et sa proposition sur la natalité ont fait beaucoup réagir. En effet, le parti a proposé de bonifier l'Allocation famille de 350 $ par année pour un troisième et un quatrième enfant, jusqu'à leurs 18 ans, en plus de proposer diverses mesures pour bonifier le Régime québécois d'assurance parentale (RQAP) . Cette proposition a suscité des débats, et le Parti québécois a dû se défendre de vouloir confiner les femmes aux foyers [@chouinard_natalite_2026]. Au-delà de cet aspect, le Québec a été un relatif précurseur dans l'instauration de politiques natalistes ou d'aide aux familles, notamment avec une prime au bébé de 1988 à 1997 et, depuis 2006, le RQAP, plus généreux que le régime fédéral. Il s'avère donc pertinent d'examiner si ces politiques ont réellement permis d'améliorer le taux de fécondité par femme, et si elles constituent des exemples de politiques publiques efficaces. La question de recherche est donc la suivante : De 1980 à 2025, les politiques natalistes du Québec sont-elles associées à une hausse de la fécondité ?
 
-## Question de recherche et hypothèse {#question num="ÉTAPE 01"}
+## Question de recherche et hypothèses {#question num="ÉTAPE 01"}
 
 ::: {.question}
 De 1980 à 2025, les politiques natalistes du Québec sont-elles associées à une hausse de la fécondité ?
@@ -117,11 +127,11 @@ De 1980 à 2025, les politiques natalistes du Québec sont-elles associées à u
 
 ### Ce que dit la littérature
 
-La question de l'efficacité des politiques natalistes divise la littérature, d'autant que cette efficacité semble varier selon le type de politique. Pour McDonald, ces mesures ne sont efficaces que si elles forment un tout cohérent qui aide les femmes sur plusieurs plans, autant sur le plan financier que sur ceux des services et des conditions de travail et des services, puisque différentes mesures combinées aident à réduire les coûts associés à un enfant et à réduire le coût d’opportunité (McDonald, 2006, p.503). Il soutient d'ailleurs que l'intervention de l'État devrait constituer une « troisième vague » de changement social, après celles qui ont contribué à la baisse de la fécondité (McDonald, 2006, p. 506). Dans sa revue des études sur les pays industrialisés, Gauthier conclut quant à elle que l'effet des politiques existe, mais qu'il demeure relativement faible et qu'il toucherait davantage le moment des naissances que le nombre d'enfants par femme (Gauthier, 2007, p. 342). Neyer et Andersson confirment que les politiques peuvent influencer la fécondité, mais ajoutent une composante méthodologique en affirmant que cet effet est difficile à détecter avec des données agrégées. Ainsi, un consensus semble se dégager : l'effet des politiques natalistes n'est pas nul, mais il peut rester limité et difficile à mesurer (Neyer et Andersson, 2008, p. 22-23).
+La question de l'efficacité des politiques natalistes divise la littérature, d'autant que cette efficacité semble varier selon le type de politique. Pour McDonald, ces mesures ne sont efficaces que si elles forment un tout cohérent qui aide les femmes sur plusieurs plans, autant sur le plan financier que sur ceux des services et des conditions de travail et des services, puisque différentes mesures combinées aident à réduire les coûts associés à un enfant et à réduire le coût d’opportunité [@mcdonald_low_2006, p. 503]. Il soutient d'ailleurs que l'intervention de l'État devrait constituer une « troisième vague » de changement social, après celles qui ont contribué à la baisse de la fécondité [@mcdonald_low_2006, p. 506]. Dans sa revue des études sur les pays industrialisés, Gauthier conclut quant à elle que l'effet des politiques existe, mais qu'il demeure relativement faible et qu'il toucherait davantage le moment des naissances que le nombre d'enfants par femme [@gauthier_impact_2007, p. 342]. Neyer et Andersson confirment que les politiques peuvent influencer la fécondité, mais ajoutent une composante méthodologique en affirmant que cet effet est difficile à détecter avec des données agrégées. Ainsi, un consensus semble se dégager : l'effet des politiques natalistes n'est pas nul, mais il peut rester limité et difficile à mesurer [@neyer_consequences_nodate, p. 22-23].
 
-Parmi les instruments des politiques natalistes, les transferts monétaires sont sans doute les plus directs. Au Québec, Milligan montre que l'Allocation à la naissance a eu un effet fort : la fécondité aurait augmenté jusqu'à 25 % chez les familles qui recevaient le montant complet (Milligan, 2005, p. 540). À la même époque, Brouillette, Felteau et Lefebvre simulent les effets des mesures fiscales québécoises sur les comportements de fécondité. Ils soulignent notamment que le troisième enfant coûte plus cher et réduit davantage la participation des mères au marché du travail, ce qui justifierait une aide plus élevée pour celui-ci  (Brouillet et al., 1993, p. 275). À l'échelle internationale, Luci-Greulich et Thévenon confirment que les transferts d'argent ont un effet positif sur la fécondité dans les pays de l'OCDE, tout comme les services et autres types d’aide qui permettent la conciliation travail-famille (Luci-Greulich et Thévenon, 2013, p. 390).
+Parmi les instruments des politiques natalistes, les transferts monétaires sont sans doute les plus directs. Au Québec, Milligan montre que l'Allocation à la naissance a eu un effet fort : la fécondité aurait augmenté jusqu'à 25 % chez les familles qui recevaient le montant complet [@milligan_subsidizing_nodate, p. 540]. À la même époque, Brouillette, Felteau et Lefebvre simulent les effets des mesures fiscales québécoises sur les comportements de fécondité. Ils soulignent notamment que le troisième enfant coûte plus cher et réduit davantage la participation des mères au marché du travail, ce qui justifierait une aide plus élevée pour celui-ci  [@brouillette_effets_1993, p. 275]. À l'échelle internationale, Luci-Greulich et Thévenon confirment que les transferts d'argent ont un effet positif sur la fécondité dans les pays de l'OCDE, tout comme les services et autres types d’aide qui permettent la conciliation travail-famille [@luci-greulich_impact_2013, p. 390].
 
-Également, d’autres politiques misent plutôt sur des congés parentaux ou autres mesures d’aide, afin de réduire le coût d'avoir un enfant pour les femmes qui travaillent, plutôt que le simple transfert d’argent. En Allemagne, Raute observe qu'une réforme liant les congés au revenu a augmenté la fécondité des diplômées universitaires jusqu'à 23 % (Raute, 2019, p. 204). Au Québec, Laplante compare le Québec et l'Ontario avant et après 2006 et conclut que le RQAP est clairement associé à une hausse de la fécondité, surtout chez les femmes ayant terminé le secondaire (+46 %) (Laplante, 2024, p.38-39). 
+Également, d’autres politiques misent plutôt sur des congés parentaux ou autres mesures d’aide, afin de réduire le coût d'avoir un enfant pour les femmes qui travaillent, plutôt que le simple transfert d’argent. En Allemagne, Raute observe qu'une réforme liant les congés au revenu a augmenté la fécondité des diplômées universitaires jusqu'à 23 % [@raute_can_2019, p. 204]. Au Québec, Laplante compare le Québec et l'Ontario avant et après 2006 et conclut que le RQAP est clairement associé à une hausse de la fécondité, surtout chez les femmes ayant terminé le secondaire (+46 %) [@laplante_policy_2024, p. 38-39]. 
 
 
 ::: {.hypothese}
@@ -163,7 +173,7 @@ Enregistrer et organiser les références et leurs PDF au même endroit, puis pr
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-Importation des références et des PDF rapidement grâce au connecteur du navigateur, dans une collection nommée « Politiques natalistes au Québec ». Sur 14 références, 8 ont été retenues pour la revue de littérature. Les métadonnées ont été vérifiées en amont et en aval de la génération de la bibliographie.
+Importation des références et des PDF rapidement grâce au connecteur du navigateur, dans une collection nommée « Politiques natalistes au Québec ». Sur 14 références, 8 ont été retenues pour la revue de littérature. Les métadonnées ont été vérifiées en amont et en aval de la génération de la bibliographie en format BibTex.
 :::
 :::
 :::
@@ -186,12 +196,12 @@ cansim et rvest
 ::: {.g-col-12 .g-col-md-6}
 ##### Pourquoi
 
-Télécharger directement dans R les données officielles et à jour de Statistique Canada, sans passer par un fichier Excel téléchargé à la main.
+Télécharger directement dans R les données officielles et à jour de Statistique Canada, sans passer par un fichier téléchargé à la main. C'est un paquet créé expressément pour Statistique Canada par des chercheurs indépendants, en passant par son API, et qui ne fonctionne donc que pour ses tableaux.
 :::
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-La fonction `get_cansim()` a téléchargé le tableau 13-10-0418-01 (1991-2025). Seul l'indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés.
+La fonction `get_cansim()` a téléchargé le tableau 13-10-0418-01 (1991-2025). Seul l'indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés. Les variables ont ensuite été renommées et simplifiées (année, province, indice), puis le résultat a été enregistré dans le fichier `isf_provinces_1991_2025.csv`, dans le dossier `data/`.
 :::
 :::
 
@@ -201,12 +211,12 @@ La fonction `get_cansim()` a téléchargé le tableau 13-10-0418-01 (1991-2025).
 ::: {.g-col-12 .g-col-md-6}
 ##### Pourquoi
 
-Le tableau de Statistique Canada commence en 1991. Pour remonter jusqu'en 1926, il fallait extraire un tableau d'un article publié sur le Web (Statistique Canada, 2018).
+Le tableau de Statistique Canada obtenu via cansim ne commence qu'en 1991. Pour remonter jusqu'en 1926, il fallait extraire un tableau d'un article publié sur le Web [@gouvernement_du_canada_taux_2018]. Le paquet rvest sert justement à lire le contenu d'une page Web et en extraire des tableaux pour les analyser dans R, une technique qu'on appelle web scraping.
 :::
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-Le site de Statistique Canada a bloqué la lecture automatique de la page (erreur 403). La page a donc été enregistrée dans le dossier `data/`, puis lue avec `read_html()` et `html_table()`. Les données d'avant 1991 ont ensuite été jointes à celles du tableau officiel.
+La lecture automatique de la page par R a d'abord été bloquée par le site de Statistique Canada (erreur 403). La page a donc été enregistrée à partir du navigateur dans le dossier `data/`, puis lue avec `read_html()`. La fonction `html_table()` a ensuite extrait le tableau, dont les colonnes ont été renommées et nettoyées. Enfin, les données de 1926 à 1990 pour le Québec et l'Ontario ont été jointes à celles du tableau officiel (1991-2025).
 :::
 :::
 :::
@@ -223,17 +233,17 @@ Le site de Statistique Canada a bloqué la lecture automatique de la page (erreu
 
 ::: {.fiche}
 ::: {.entete}
-R, tidyverse et ggplot2
+tidyverse et ggplot2 (qui fait partie du tidyverse)
 :::
 ::: {.corps}
 ::: {.panel-tabset}
-#### ![](images/icone_r.png){.icone} R et tidyverse
+#### ![](images/icone_r.png){.icone} tidyverse
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
 ##### Pourquoi
 
-Préparer et transformer les données avec un code que tout le monde peut relancer, du téléchargement jusqu'aux résultats.
+Préparer et transformer les données avec un code que tout le monde peut relancer.
 :::
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
@@ -284,12 +294,17 @@ Trois graphiques : l'évolution de la fécondité depuis 1926, la comparaison av
 #| echo: false
 library(readr)
 moyennes <- read_csv("data/moyennes_periodes.csv", show_col_types = FALSE)
-knitr::kable(moyennes, col.names = c("Période", "Écart moyen (Québec moins Ontario)"))
+knitr::kable(moyennes,
+             col.names = c("Période", "Écart moyen (Québec moins Ontario)"),
+             caption = "Tableau I : Écart moyen de fécondité entre le Québec et l'Ontario selon la période, 1980-2025")
 ```
 
 #### Interprétation
 
-Est-ce que l'hypothèse est appuyée ? Quelles sont les limites ?
+Ainsi, les résultats appuient globalement les deux hypothèses. En effet, avant la prime au bébé (1980-1987), la fécondité du Québec était inférieure à celle de l'Ontario, avec un écart moyen de −0,13 enfant par femme. Pendant la prime (1988-1997), cet écart se resserre à −0,05, soit une amélioration d'environ 0,08 enfant par femme par rapport à l'Ontario, ce qui appuie H1, bien que l’effet soit relativement limité. Après l'instauration du RQAP en 2006, le Québec dépasse l'Ontario : l'écart moyen passe de −0,04 (2000-2005) à +0,11 (2006-2015), puis à +0,15 (2016-2025), soit une amélioration d'environ 0,19 enfant par femme sur le long terme. Ces résultats vont dans le même sens que ceux de Milligan [@milligan_subsidizing_nodate] pour l'Allocation à la naissance et de Laplante [@laplante_policy_2024] pour le RQAP.
+
+Ces résultats doivent toutefois être interprétés avec prudence. D'abord, la comparaison montre une association et non un lien de causalité : d'autres changements survenus au Québec, comme les services de garde à contribution réduite instaurés en 1997, ou en Ontario ont pu influencer les résultats. Ensuite, les données sont agrégées à l'échelle des provinces, alors que Neyer et Andersson avaient amené le point que les effets des politiques se mesurent mieux avec des données individuelles [@neyer_consequences_nodate]. De plus, les données d'avant 1991 proviennent d'une autre source que celles d'après 1991, bien que toujours de Statistique Canada, ce qui peut créer une légère rupture dans les séries. Enfin, il doit être mentionné que l'indice de fécondité ne permet pas de distinguer un changement dans le moment des naissances d'un changement dans le nombre total d'enfants par femme [@gauthier_impact_2007]. La durée de l'écart permet toutefois de juger de cet aspect, puisqu’un simple devancement des naissances aurait produit une hausse temporaire suivie d'un recul, alors que l'avantage du Québec en ce qui a trait au RQAP se maintient depuis près de vingt ans. Cela laisse croire que le RQAP pourrait influencer le nombre d'enfants, et pas seulement le moment des naissances, ce que seul le nombre d’enfants final des générations concernées par la politique permettrait de confirmer. Ainsi, les politiques natalistes du Québec sont associées à une fécondité plus élevée que celle de l'Ontario, surtout depuis le RQAP, sans qu'on puisse affirmer fermement qu'elles en sont la cause.
+
 :::
 
 ## Discussion {#discussion num="ÉTAPE 04"}
@@ -300,28 +315,29 @@ En ce qui concerne Zotero, c'est un logiciel libre et gratuit de gestion des ré
 
 En ce qui concerne Google Scholar, c'est un moteur de recherche spécialisé dans la littérature scientifique. Les références ont été choisies autant que possible sur la base du nombre de citations, à partir de mots-clés tels que « family policies fertility » et « fécondité Québec nataliste ». Google Scholar reste un outil gratuit, accessible et très populaire, qui couvre un large éventail de disciplines. Il est par ailleurs compatible avec Zotero, puisque les références trouvées peuvent y être importées directement. Il demeure toutefois peu transparent : on ne sait pas réellement comment les résultats sont classés, et il est impossible de les trier selon le nombre de citations. Bien que cet outil soit relativement efficace pour trouver de la littérature scientifique, il limite la réplicabilité de ma recherche documentaire, puisque les résultats peuvent varier dans le temps, qu'ils sont classés d'une manière inconnue et possiblement variable, et qu'une partie des sources qui pourraient être intéressantes ne sont pas disponibles par l'entremise de la bibliothèque ou du proxy de l'université.
 
+### Collecte de données, analyse et visualisation avec R
+
+En ce qui concerne les packages R, cansim, rvest, tidyverse et ggplot2 ont permis de réaliser toute la collecte, l'analyse et la visualisation dans un seul logiciel. cansim a permis d'accéder à la base de données de Statistique Canada, rvest de faire du moissonnage Web (web scraping) sur une page de Statistique Canada contenant des données qui ne se trouvaient nulle part ailleurs sous forme de tableau, et tidyverse et ggplot2 ont permis de nettoyer les données et de réaliser les graphiques. R constitue ainsi le fil conducteur de ce projet : la collecte, la préparation des données et les graphiques ont tous été réalisés grâce à ce langage de programmation, dans l'environnement de développement Positron, avec un code que tout le monde peut relancer, du téléchargement jusqu'aux résultats. R est un logiciel libre et gratuit, très utilisé en analyse quantitative en science politique, qui possède une très grande communauté, ce qui facilite l'apprentissage. Surtout, le code de chaque étape est publié sur GitHub : n'importe qui peut le relancer pour obtenir les mêmes résultats, ce qui répond directement au besoin de transparence et de réplicabilité. La seule limite vécue durant le travail concerne rvest : le blocage du site de Statistique Canada (erreur 403) a obligé à enregistrer la page manuellement, une étape qui ne peut pas être refaite uniquement par le code. cansim, de son côté, est très fiable, mais se limite aux tableaux de Statistique Canada. En somme, ces outils ont été choisis pour répondre à différents besoins, et ils ont permis d'avoir un flux de travail continu, presque entièrement réplicable et transparent.
+
+Dans l'ensemble, mes choix ont été guidés par une philosophie de science ouverte : privilégier des outils gratuits et libres, et faire en sorte que chaque étape de la recherche puisse être vérifiée et refaite par d'autres.
+
 ### Les outils au regard des critères de sélection
 
-::: {.criteres}
-| Critère | Zotero | Outil de collecte | R |
-|:--------|:------:|:-----------------:|:-:|
-| Accessibilité | ●●●○ | ●●○○ | ●●●○ |
-| Communauté d'utilisateurs | ●●●○ | ●●○○ | ●●●● |
-| Popularité dans le domaine | ●●●○ | ●●○○ | ●●●○ |
-| Compatibilité avec d'autres outils | ●●●● | ●●○○ | ●●●● |
-| Transparence et réplicabilité | ●●○○ | ●●○○ | ●●●● |
-| Adaptabilité et flexibilité | ●●○○ | ●●○○ | ●●●● |
+::: {.criteres .column-page}
+| Critère | Google Scholar | Zotero | Packages R (cansim, rvest, tidyverse, ggplot2) |
+|:-------|:--------------|:--------------|:--------------|
+| Accessibilité | Gratuit, sans logiciel à installer | Gratuit et libre | Gratuits et libres |
+| Communauté d'utilisateurs | Très large, toutes disciplines confondues | Très large | Très large pour le tidyverse; plus restreinte pour cansim |
+| Popularité dans mon domaine | Très utilisé en sciences sociales | Très utilisé en sciences sociales | Très utilisé en analyse quantitative en sciences sociales |
+| Compatibilité | Bonne, mais limitée | Très bonne | Très bonne |
+| Transparence et réplicabilité | Faible, classement des résultats opaque, qui peut varier dans le temps | Bonne, logiciel libre, mais les données importées doivent être vérifiées à la main | Très bonne, code publié sur GitHub et relançable; seule exception de la présente recherche : la page lue avec rvest a dû être enregistrée à la main (erreur 403) |
+| Adaptabilité et flexibilité | Faible, filtres limités; impossible de trier selon le nombre de citations | Très bonne, nombreux styles de citation; collections pour organiser les sources | Très bonne, analyses et graphiques personnalisables; cansim se limite aux tableaux de Statistique Canada |
 :::
-
-::: {.legende}
-Évaluation personnelle, de ● (faible) à ●●●● (excellent). Les notes ci-dessus sont des exemples à remplacer.
-:::
-
-Commentaire sur le tableau : forces, limites, et ce que je ferais autrement.
 
 ## Références {.unnumbered}
 
-Liste des sources citées.
+::: {#refs}
+:::
 
 ::: {.pied}
 Projet réalisé dans le cours POL-6078 : Outils numériques en sciences sociales, Université Laval. Le code, les données et les images se trouvent dans le dossier `projet_session` du [répertoire GitHub](https://github.com/annabelle-dussault/annabelle-dussault.github.io).

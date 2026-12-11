@@ -25,7 +25,7 @@ ggplot(qc_on, aes(x = annee, y = isf, color = province)) +
        x = "Année",
        y = "Enfants par femme",
        color = "Province",
-       caption = "Sources : Statistique Canada, Regards sur la société canadienne (2018) pour 1926-1990;\ntableau 13-10-0418-01 pour 1991-2025.") +
+       caption = "Sources : Moyser et Milan (2018), Statistique Canada, pour 1926-1990;\ntableau 13-10-0418-01 pour 1991-2025.") +
   theme_minimal() +
   theme(legend.position = "bottom",
         plot.title = element_text(hjust = 0.5))
@@ -70,7 +70,7 @@ ggplot(qc_on_1980, aes(x = annee, y = isf, color = province)) +
        x = "Année",
        y = "Enfants par femme",
        color = NULL,
-       caption = "Sources : Statistique Canada, Regards sur la société canadienne (2018) pour 1980-1990;\ntableau 13-10-0418-01 pour 1991-2025. Moyenne simple des 8 autres provinces, disponible à partir de 1991.") +
+       caption = "Sources : Moyser et Milan (2018), Statistique Canada, pour 1980-1990;\ntableau 13-10-0418-01 pour 1991-2025. Moyenne simple des 8 autres provinces, disponible à partir de 1991.") +
   theme_minimal() +
   theme(legend.position = "bottom",
         plot.title = element_text(hjust = 0.5))
@@ -106,7 +106,7 @@ ggplot(ecart, aes(x = annee, y = ecart, fill = ecart > 0)) +
        x = "Année",
        y = "Écart (enfants par femme)",
        fill = NULL,
-       caption = "Écart = indice du Québec moins indice de l'Ontario.\nSources : Statistique Canada, Regards sur la société canadienne (2018) pour 1980-1990; tableau 13-10-0418-01 pour 1991-2025.") +
+       caption = "Écart = indice du Québec moins indice de l'Ontario.\nSources : Moyser et Milan (2018), Statistique Canada, pour 1980-1990; tableau 13-10-0418-01 pour 1991-2025.") +
   theme_minimal() +
   theme(legend.position = "bottom",
         plot.title = element_text(hjust = 0.5))
