@@ -102,7 +102,7 @@ ggplot(ecart, aes(x = annee, y = ecart, fill = ecart > 0)) +
                     labels = c("TRUE" = "Québec au-dessus de l'Ontario",
                                "FALSE" = "Québec sous l'Ontario")) +
   # Titres
-  labs(title = "Écart de fécondité entre le Québec et l'Ontario, 1980-2025",
+  labs(title = "Graphique III : Écart de fécondité entre le Québec et l'Ontario, 1980-2025",
        x = "Année",
        y = "Écart (enfants par femme)",
        fill = NULL,
