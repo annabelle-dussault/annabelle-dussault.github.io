@@ -2445,7 +2445,7 @@ caption { color: #000; text-align: center; caption-side: top; font-size: 1.05rem
 </section>
 <section id="comment-2" class="level5 g-col-12 g-col-md-6">
 <h5 data-anchor-id="comment-2">Comment</h5>
-<p>La fonction <code>get_cansim()</code> a téléchargé le tableau 13-10-0418-01 (1991-2025). Seul l’indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés. Les variables ont ensuite été renommées et simplifiées (année, province, indice), puis le résultat a été enregistré dans le fichier <code>isf_provinces_1991_2025.csv</code>, dans le dossier <code>data/</code>.</p>
+<p>La fonction <code>get_cansim()</code> a téléchargé le tableau 13-10-0418-01 (1991-2025). Avec <code>filter()</code>, seul l’indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés. Les variables ont ensuite été renommées et simplifiées (année, province, indice), puis le résultat a été enregistré dans le fichier <code>isf_provinces_1991_2025.csv</code>, dans le dossier <code>data/</code>.</p>
 </section>
 </div>
 </div>
@@ -2457,7 +2457,7 @@ caption { color: #000; text-align: center; caption-side: top; font-size: 1.05rem
 </section>
 <section id="comment-3" class="level5 g-col-12 g-col-md-6">
 <h5 data-anchor-id="comment-3">Comment</h5>
-<p>La lecture automatique de la page par R a d’abord été bloquée par le site de Statistique Canada (erreur 403). La page a donc été enregistrée à partir du navigateur dans le dossier <code>data/</code>, puis lue avec <code>read_html()</code>. La fonction <code>html_table()</code> a ensuite extrait le tableau, dont les colonnes ont été renommées et nettoyées. Enfin, les données de 1926 à 1990 pour le Québec et l’Ontario ont été jointes à celles du tableau officiel (1991-2025).</p>
+<p>La lecture automatique de la page par R a d’abord été bloquée par le site de Statistique Canada (erreur 403). La page a donc été enregistrée à partir du navigateur dans le dossier <code>data/</code>, puis lue avec <code>read_html()</code>. La fonction <code>html_table()</code> a ensuite extrait le tableau, dont les colonnes ont été renommées et nettoyées. Ce tableau a été mis au même format que celui de cansim (une ligne par province et par année) avec <code>pivot_longer()</code>. Enfin, les données de 1926 à 1990 pour le Québec et l’Ontario ont été jointes à celles du tableau officiel (1991-2025) avec <code>bind_rows()</code>.</p>
 </section>
 </div>
 </div>
@@ -2542,7 +2542,7 @@ caption { color: #000; text-align: center; caption-side: top; font-size: 1.05rem
 </section>
 <section id="comment-4" class="level5 g-col-12 g-col-md-6">
 <h5 data-anchor-id="comment-4">Comment</h5>
-<p>Calcul de la moyenne des huit autres provinces, puis de l’écart entre le Québec et l’Ontario (<code>pivot_wider()</code>, <code>mutate()</code>). Les années ont ensuite été regroupées en périodes avant et après chaque politique (<code>case_when()</code>), pour calculer l’écart moyen de chaque période.</p>
+<p>Calcul de la moyenne des huit autres provinces (<code>group_by()</code>, <code>summarise()</code>), puis de l’écart entre le Québec et l’Ontario (<code>pivot_wider()</code>, <code>mutate()</code>). Les années ont ensuite été regroupées en périodes avant et après chaque politique (<code>case_when()</code>), pour calculer l’écart moyen de chaque période.</p>
 </section>
 </div>
 </div>
@@ -2554,7 +2554,7 @@ caption { color: #000; text-align: center; caption-side: top; font-size: 1.05rem
 </section>
 <section id="comment-5" class="level5 g-col-12 g-col-md-6">
 <h5 data-anchor-id="comment-5">Comment</h5>
-<p>Trois graphiques : l’évolution de la fécondité depuis 1926, la comparaison avec la moyenne des autres provinces depuis 1980, et l’écart entre le Québec et l’Ontario. Les bandes de couleur indiquent la prime au bébé (1988-1997) et le RQAP (depuis 2006).</p>
+<p>Trois graphiques : l’évolution de la fécondité depuis 1926, la comparaison avec la moyenne des autres provinces depuis 1980, et l’écart entre le Québec et l’Ontario. Les courbes sont tracées avec <code>geom_line()</code> et les barres de l’écart avec <code>geom_col()</code>. Les bandes de couleur, ajoutées avec <code>annotate()</code>, indiquent la prime au bébé (1988-1997) et le RQAP (depuis 2006). Chaque graphique a été enregistré en image avec <code>ggsave()</code>.</p>
 </section>
 </div>
 </div>

@@ -204,7 +204,7 @@ Télécharger directement dans R les données officielles et à jour de Statisti
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-La fonction `get_cansim()` a téléchargé le tableau 13-10-0418-01 (1991-2025). Seul l'indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés. Les variables ont ensuite été renommées et simplifiées (année, province, indice), puis le résultat a été enregistré dans le fichier `isf_provinces_1991_2025.csv`, dans le dossier `data/`.
+La fonction `get_cansim()` a téléchargé le tableau 13-10-0418-01 (1991-2025). Avec `filter()`, seul l'indice de fécondité a été conservé, et les territoires ainsi que le total canadien ont été retirés. Les variables ont ensuite été renommées et simplifiées (année, province, indice), puis le résultat a été enregistré dans le fichier `isf_provinces_1991_2025.csv`, dans le dossier `data/`.
 :::
 :::
 
@@ -219,7 +219,7 @@ Le tableau de Statistique Canada obtenu via cansim ne commence qu'en 1991. Pour 
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-La lecture automatique de la page par R a d'abord été bloquée par le site de Statistique Canada (erreur 403). La page a donc été enregistrée à partir du navigateur dans le dossier `data/`, puis lue avec `read_html()`. La fonction `html_table()` a ensuite extrait le tableau, dont les colonnes ont été renommées et nettoyées. Enfin, les données de 1926 à 1990 pour le Québec et l'Ontario ont été jointes à celles du tableau officiel (1991-2025).
+La lecture automatique de la page par R a d'abord été bloquée par le site de Statistique Canada (erreur 403). La page a donc été enregistrée à partir du navigateur dans le dossier `data/`, puis lue avec `read_html()`. La fonction `html_table()` a ensuite extrait le tableau, dont les colonnes ont été renommées et nettoyées. Ce tableau a été mis au même format que celui de cansim (une ligne par province et par année) avec `pivot_longer()`. Enfin, les données de 1926 à 1990 pour le Québec et l'Ontario ont été jointes à celles du tableau officiel (1991-2025) avec `bind_rows()`.
 :::
 :::
 :::
@@ -251,7 +251,7 @@ Préparer et transformer les données avec un code que tout le monde peut relanc
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-Calcul de la moyenne des huit autres provinces, puis de l'écart entre le Québec et l'Ontario (`pivot_wider()`, `mutate()`). Les années ont ensuite été regroupées en périodes avant et après chaque politique (`case_when()`), pour calculer l'écart moyen de chaque période.
+Calcul de la moyenne des huit autres provinces (`group_by()`, `summarise()`), puis de l'écart entre le Québec et l'Ontario (`pivot_wider()`, `mutate()`). Les années ont ensuite été regroupées en périodes avant et après chaque politique (`case_when()`), pour calculer l'écart moyen de chaque période.
 :::
 :::
 
@@ -266,7 +266,7 @@ Produire des graphiques clairs et personnalisables, où les périodes des deux p
 ::: {.g-col-12 .g-col-md-6}
 ##### Comment
 
-Trois graphiques : l'évolution de la fécondité depuis 1926, la comparaison avec la moyenne des autres provinces depuis 1980, et l'écart entre le Québec et l'Ontario. Les bandes de couleur indiquent la prime au bébé (1988-1997) et le RQAP (depuis 2006).
+Trois graphiques : l'évolution de la fécondité depuis 1926, la comparaison avec la moyenne des autres provinces depuis 1980, et l'écart entre le Québec et l'Ontario. Les courbes sont tracées avec `geom_line()` et les barres de l'écart avec `geom_col()`. Les bandes de couleur, ajoutées avec `annotate()`, indiquent la prime au bébé (1988-1997) et le RQAP (depuis 2006). Chaque graphique a été enregistré en image avec `ggsave()`.
 :::
 :::
 :::
